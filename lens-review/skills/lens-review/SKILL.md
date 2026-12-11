@@ -1,6 +1,6 @@
 ---
 name: lens-review
-description: "One adversarial subagent attacks a committed change from one angle, by running it. Use when a committed diff, or what it writes when run, carries real data (amounts and records included) or writes to a user-data directory, or when the user asks for a lens."
+description: "One adversarial subagent attacks a committed change from one angle, by running it. Use when a committed diff, or what it writes when run, carries real data or writes to a user-data directory, or when the user asks for a lens."
 ---
 
 A **lens** is a subagent that attacks a committed change (the **slice**) from one angle. The
@@ -15,9 +15,9 @@ lens. A report a human reads gets no lens: the reader is the review.
 **Trigger items.** If the repo's `CLAUDE.md` or `AGENTS.md` names its own trigger items, use
 them. Otherwise these are the defaults; either one fires the lens:
 
-1. **Real data.** The diff, or what it writes when run, carries real records: customer, bank,
-   ledger, registry or personal data, not fixtures. Arithmetic over them (rounding, allocation,
-   reconciliation of amounts) takes the `data` angle (§2).
+1. **Real data.** The diff, or what it writes when run, carries real records (customer,
+   business or personal data), not fixtures. Arithmetic or a transformation over them takes the
+   `data` angle (§2).
 2. **User-data directory.** The diff writes, moves or deletes files in a place the user keeps
    data that has no other copy (a notes vault, a data folder, a database, a memory directory).
 
@@ -84,7 +84,7 @@ the fixed head and pastes both.
 **A repeated mechanism is a design signal.** Two findings violating the same guard, or a
 correction that writes the same statement in one more place, means the next instance is already
 written. A design signal blocks the merge until the mechanism is consolidated into a single
-source. Where the code handles money or records, stop and put the signal to the user (the two
+source. Where the slice carries real data (trigger 1), stop and put the signal to the user (the two
 instances and the single source proposed) before consolidating; elsewhere the parent
 consolidates and says so.
 
