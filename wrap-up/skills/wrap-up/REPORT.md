@@ -40,7 +40,7 @@ The report follows this structure, and the structure wins over any response-styl
 ```
 
 **What changed** has one entry per delivery (each PR merged, each item closed), three lines under
-it. The gain is concrete: "the import can no longer double-count a payment" beats "improved the
+it. The gain is concrete: "the import can no longer write the same row twice" beats "improved the
 import". A window that delivered nothing writes the header with "nothing delivered" under it: an
 absent block reads as a block nobody wrote.
 
@@ -60,8 +60,8 @@ conversation:
 - **Invoking a slash command**: the command leads the sentence alone, and the user is told
   where to open the session ("open the session in the project's folder and type `/…` as the
   first line").
-- **Describing a task**: name the project by path or name in the prose ("in `invoices/`, finish
-  the bank-fee reconciliation"), never a bare "finish it".
+- **Describing a task**: name the project by path or name in the prose ("in `importer/`, finish
+  the duplicate-row check"), never a bare "finish it".
 
 ## The compact pair
 

@@ -1,55 +1,57 @@
 # wrap-up
 
-**O problema:** uma sessão longa com um agente de IA termina com coisa solta: um commit que não
-subiu, uma dúvida que ninguém respondeu, um aprendizado que só existe na conversa. Aí vem o
-`/clear` e tudo some. A próxima sessão redescobre o que já se sabia, ou pior, não descobre.
+**The problem:** a long session with an agent ends with loose ends: a commit that never got
+pushed, a question nobody answered, a lesson that exists only in the conversation. Then comes
+`/clear` and all of it is gone. The next session rediscovers what was already known, or never
+does.
 
-**O que faz:** `/wrap-up:wrap-up` fecha a sessão em seis passos, cada um com um critério de
-"feito" verificável:
+**What it does:** `/wrap-up:wrap-up` closes the session in six steps, each with a checkable
+condition for done:
 
-1. **Inventário:** o que mudou no git e o que a conversa decidiu; uma única pergunta resolve os
-   pontos que ficaram no ar.
-2. **Aprendizados e pendências:** cada aprendizado vai para o lugar certo (docs do repositório
-   ou memória). Uma pendência só sobrevive à sessão com um motivo registrado: **decisão** que só
-   você pode dar, **esforço** que não cabe, ou **dependência** de terceiro. "Faço depois" não é
-   motivo.
-3. **Documentação:** README e docs refletem o que o código faz agora.
-4. **Verificação:** roda os testes, ou cita a execução que já rodou.
-5. **Portão de versionamento:** cada commit, push e merge decidido agora. Cada PR recebe um
-   resumo com cinco vereditos (testes, revisão, critério, como desfazer, fechamento do issue). O
-   merge só é recomendado com os cinco verdes.
-6. **Relatório fixo**, escrito para quem não estava na sessão, e **uma** recomendação de próximo
-   passo (`/clear`, `/compact` ou continuar), já com a frase para abrir a próxima conversa.
+1. **Inventory:** what changed in git and what the conversation decided; one batched question
+   settles the points left open.
+2. **Lessons and pending items:** each lesson goes where it belongs (the repo's docs or memory).
+   A pending item survives the session only with a recorded reason: a **decision** only you can
+   make, **effort** that does not fit, or a **dependency** on someone else. "I'll do it later" is
+   not a reason. Surviving items go to `NEXT.md` on the default branch.
+3. **Docs:** the README and docs match what the code does now.
+4. **Verify:** runs the tests, or cites the run that already did.
+5. **Versioning gate:** every commit, push and merge is decided now. Each PR gets a digest of
+   five verdicts (tests, review, criterion, rollback, issue closure), and a merge is recommended
+   only with all five green.
+6. **Fixed report**, written for someone who was not in the session, and **one** recommended
+   next step (`/clear`, `/compact` or continue), with the sentence that opens the next
+   conversation.
 
-## Exemplo
+## Example (illustrative)
 
 ```text
-você: /wrap-up:wrap-up
-claude: Inventário — branch instalments, 1 commit não enviado (split em parcelas), 18 testes
-        verdes. Ponto em aberto: o centavo que sobra vai para a primeira ou a última parcela?
-        Seu contador responde semana que vem. Registro como pendência (dependência: contador)?
-você: sim
+you: /wrap-up:wrap-up
+claude: Inventory: branch retry-backoff, 1 unpushed commit (retries with backoff in the HTTP
+        client), 31 tests green. Open point: cap retries at 3 or 5? The API team answers about
+        their rate limit next week. Record it as pending (dependency: API team)?
+you: yes
 claude: […]
-        **Window:** desde o início da sessão
+        **Window:** since the session started
         **What changed**
-        - split(amount, n) — divide um valor em parcelas que somam exatamente o total
-          - was: não havia divisão em parcelas
-          - now: centavos inteiros, a sobra vai para as primeiras parcelas
-          - gain: nenhuma parcela perde ou ganha centavo  ·  risk: regra a confirmar com o contador
+        - fetch() retries a failed request with exponential backoff
+          - was: one failed request failed the whole sync
+          - now: up to 3 retries, 1s, 2s, 4s apart
+          - gain: a brief outage no longer aborts the sync  ·  risk: cap to confirm with the API team
         **1 closed · 0 carried · 0 new · 1 blocked · 0 discarded**
         […]
-        Recomendo /clear: nada ficou só na conversa.
+        Next step: /clear. Nothing is left only in the conversation.
 ```
 
-## Instalar
+## Install
 
-```text
+```bash
 claude plugin marketplace add Tarcisio-Abbud/claude-skills-public
 claude plugin install wrap-up@claude-skills-public
 ```
 
-Arquivos: `skills/wrap-up/SKILL.md` (os seis passos), `GATE.md` (o portão e os cinco
-vereditos), `REPORT.md` (o modelo do relatório).
+Files: `skills/wrap-up/SKILL.md` (the six steps), `GATE.md` (the gate and its five verdicts),
+`REPORT.md` (the report template). Its pair, [`kickoff`](../kickoff/), opens the next session
+from what this one left.
 
-Versão enxuta da skill que fecha as sessões do autor desde outubro de 2026, sem a fila de
-trabalho privada dele. Sincronizada em 2026-12-11.
+A lean version of the skill that closes my sessions, without my private work queue. Synced on 2026-12-11.

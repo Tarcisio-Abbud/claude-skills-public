@@ -1,43 +1,43 @@
-# Skills para código que mexe com dinheiro
+# Skills For Not Taking The Agent's Word
 
-Os plugins do Claude Code que eu uso todo dia para pôr agentes de IA para escrever código que
-lida com valores e registros, e saber quando o resultado está certo.
+The Claude Code skills I use every day to hand work to agents and check what comes back.
 
-O agente escreve código depressa, e eu preciso saber se posso confiar nele. Um revisor que só
-lê aprova a função que soma certo em todos os exemplos e apaga, em silêncio, a linha que não
-reconheceu. Uma sessão longa termina e leva junto a dúvida que ninguém respondeu. Num extrato, num
-livro contábil ou num registro de cartório, esse erro custa caro e aparece tarde.
+An agent produces work faster than anyone can check it. "Done" arrives with green tests and a
+confident summary, and the session that did the work is the one grading it. Then the session
+ends, and whatever was only said in the conversation goes with it.
 
-Cada plugin resolve um problema só e roda no meu dia a dia. Os números de uso no fim desta
-página vêm dos meus próprios registros.
+Each plugin here fixes one failure I kept hitting in Claude Code, and each does one thing. They
+are generic copies of skills I run daily; the usage numbers at the bottom come from my own
+session logs.
 
-## Instalação (30 segundos)
+## Quickstart (30 seconds)
 
-### 1. Adicione o catálogo
+### 1. Add the marketplace
 
 ```bash
 claude plugin marketplace add Tarcisio-Abbud/claude-skills-public
 ```
 
-### 2. Instale os que quiser
+### 2. Install the ones you want
 
 ```bash
 claude plugin install lens-review@claude-skills-public
 claude plugin install wrap-up@claude-skills-public
+claude plugin install kickoff@claude-skills-public
 claude plugin install second-opinion@claude-skills-public
 claude plugin install desktop-statusline@claude-skills-public
 ```
 
-### 3. Reinicie o Claude Code. Pronto.
+### 3. Restart Claude Code
 
 <details>
-<summary><strong>No app Desktop, e para atualizar</strong></summary>
+<summary><strong>In the desktop app, and updating</strong></summary>
 
-Rode os comandos acima no terminal do computador; o app Desktop lê as mesmas configurações. Os
-plugins aparecem no **+** ao lado da caixa de mensagem, em **Plugins**. Funciona em sessões
-locais; em sessões WSL ou SSH os plugins não carregam.
+Run the commands above in your computer's terminal; the desktop app reads the same settings. The
+plugins show up under **+** next to the message box, in **Plugins**. This works in local
+sessions; WSL and SSH sessions do not load plugins.
 
-Para atualizar:
+To update:
 
 ```bash
 claude plugin marketplace update claude-skills-public
@@ -46,85 +46,91 @@ claude plugin update <plugin>@claude-skills-public
 
 </details>
 
-## Por que estes plugins existem
+## Why These Plugins Exist
 
-Cada um nasceu de uma falha que se repetia comigo no Claude Code.
+Each one came from a failure that kept repeating.
 
-### #1: O agente diz que está pronto, e não está
+### #1: The Review Read The Code. Nobody Ran It.
 
-**O problema.** Os testes passam, o revisor leu o diff e aprovou. Aí entra o extrato real, com a
-linha duplicada e o centavo que não divide, e a conta sai errada. Esse erro só aparece quando
-alguém roda o código com a entrada feia.
+**The Problem.** The tests pass, and a reviewer that only read the diff approves. The defect
+shows up when the code meets input nobody listed: a default branch that takes in anything
+unknown and drops it without a word.
 
-**A solução:** [`lens-review`](lens-review/). Depois do commit, um único subagente forte ataca a
-mudança de um ângulo escolhido pelo tipo dela (dados, regressão ou sistema), **rodando** o
-código numa cópia dos dados. Ele desliga cada proteção nova para ver se algum teste percebe e
-pergunta o que acontece com a entrada que ninguém previu. Devolve a lista do que atacou e com
-que execução, e a sessão reproduz cada achado antes de corrigir. Dispara sozinho quando a
-mudança carrega dados reais ou grava onde o usuário guarda dados sem outra cópia.
+**The Fix:** [`lens-review`](lens-review/). After the commit, one strong subagent attacks the
+change from one angle (data, regression or system) by running it on a copy of the data. It
+switches each new guard off to see whether any test notices, asks what the code does with input
+nobody listed, and returns the list of attacks with the run behind each one. The session
+reproduces every finding before fixing it. The lens fires on its own when the change carries
+real data or writes to a place where you keep data with no other copy.
 
-Medi isso numa mudança real de 1.534 linhas. Uma lente Opus achou os 3 bloqueadores que cinco
-revisores Sonnet tinham achado em três rodadas, e mais 3 que destruiriam dados e que eles
-deixaram passar. Custou entre 1,4 e 2,4 vezes menos.
+I measured it on a 1,534-line change to a tool that rewrites a work queue. One Opus lens found
+the 3 blockers that five Sonnet reviewers had found over three rounds, plus 3 more that would
+have destroyed data and that they missed. It cost 1.4 to 2.4 times less.
 
-### #2: A sessão acaba e o que se sabia some
+### #2: The Session Ends And What It Knew Is Gone
 
-**O problema.** Depois de duas horas com o agente sobra um commit que não subiu, uma pergunta
-que ficou para "depois" e um aprendizado que só existe na conversa. Vem o `/clear` e a próxima
-sessão começa do zero.
+**The Problem.** Two hours in, there is an unpushed commit, a question left for "later" and a
+lesson that exists only in the conversation. Then comes `/clear`, and the next session starts
+from zero.
 
-**A solução:** [`wrap-up`](wrap-up/). Fecha a sessão em seis passos, cada um com um critério de
-pronto. Uma pendência só passa para a próxima sessão com um motivo escrito: uma decisão que só
-você pode tomar, trabalho que não cabe, ou algo que depende de terceiro. Cada merge passa por
-cinco vereditos (testes, revisão, critério, como desfazer, fechamento do issue). O relatório
-final é escrito para quem não estava na sessão.
+**The Fix:** [`wrap-up`](wrap-up/). It closes the session in six steps, each with a check for
+done. A pending item crosses into the next session only with a written reason: a decision only
+you can make, work that does not fit, or something a third party holds. Every merge goes through
+five verdicts (tests, review, criterion, rollback, issue closure), and the final report is
+written for someone who was not there.
 
-### #3: A sessão se convence do próprio raciocínio
+[`kickoff`](kickoff/) is its pair. The next session starts by reading what `wrap-up` left
+(`NEXT.md`, open issues and PRs, unmerged branches), checks each item against the repo as it is
+now, and asks you one question about what to start. `wrap-up` works alone too; `kickoff` is for
+when you want the next session to pick up where the last one stopped.
 
-**O problema.** Depois de muito tempo numa decisão, o agente (e você) só enxerga os argumentos
-que já tinha. Pedir "revise isso" à mesma sessão traz de volta a mesma conclusão.
+### #3: The Session Agrees With Itself
 
-**A solução:** [`second-opinion`](second-opinion/). Um subagente novo, que não viu a conversa,
-recebe só a pergunta e as evidências, forma o próprio veredito e depois ataca a posição da
-sessão. Os dois discutem até chegar a um consenso ou até acabar o número de rodadas.
+**The Problem.** After hours on one decision, the session (and you) see only the arguments you
+already had. Asking the same session to review it brings back the same conclusion.
 
-### #4: O contexto acaba sem aviso
+**The Fix:** [`second-opinion`](second-opinion/). A fresh subagent that never saw the
+conversation gets only the question and the evidence, forms its own verdict, and then attacks
+the session's position. The two argue until they agree or the turn budget runs out.
 
-**O problema.** No app Desktop não dá para ver quanto do contexto e dos limites de uso já foi
-gasto, até a sessão compactar no meio de um trabalho.
+### #4: The Desktop App Doesn't Show The Context Running Out
 
-**A solução:** [`desktop-statusline`](desktop-statusline/). Uma faixa acima da caixa de
-mensagem mostra a pasta, o contexto usado e os limites de 5 horas e semanal, em verde, amarelo
-ou vermelho. É um *mod*, código que roda dentro do Claude Code com as suas permissões: leia
-`desktop-statusline/hooks/register.tsx` antes de instalar se quiser conferir. Requer Claude Code
-2.1.286 ou mais novo.
+**The Problem.** The desktop app runs no status line, so the context window and the 5-hour and
+weekly limits that a terminal session shows at a glance are missing there.
 
-## Referência
+**The Fix:** [`desktop-statusline`](desktop-statusline/). A band above the message box shows
+the folder, the context used and the 5-hour and weekly limits, in green, yellow or red. It is a
+*mod*: code that runs inside Claude Code with your permissions, so read
+`desktop-statusline/hooks/register.tsx` before installing if you want to check it. Requires
+Claude Code 2.1.286 or newer.
 
-**Você chama**
+## Reference
 
-- **[wrap-up](wrap-up/)**: `/wrap-up:wrap-up`, antes de `/clear` ou `/compact`. Usado em 161
-  sessões.
-- **[second-opinion](second-opinion/)**: `/second-opinion:second-opinion` discute até
-  consenso (no máximo 3 respostas); `once` dá uma opinião só; `consensus 5` permite até 5.
-  Usado em 107 sessões.
+**You invoke**
 
-**O agente chama sozinho quando a tarefa pede (ou você chama)**
+- **[wrap-up](wrap-up/)**: `/wrap-up:wrap-up`, before `/clear` or `/compact`. Ran in 161
+  sessions.
+- **[kickoff](kickoff/)**: `/kickoff:kickoff`, at the start of a session with no clear task.
+  Ran in 16 sessions.
+- **[second-opinion](second-opinion/)**: `/second-opinion:second-opinion` argues to consensus
+  (3 replies at most); `once` gives a single opinion; `consensus 5` allows up to 5. Ran in 107
+  sessions.
 
-- **[lens-review](lens-review/)**: `/lens-review:lens-review`, depois do commit de uma mudança
-  que mexe com dados reais. Usado em 121 sessões.
+**The agent invokes when the task fits (or you do)**
 
-**Sempre ligado**
+- **[lens-review](lens-review/)**: `/lens-review:lens-review`, after committing a change that
+  touches real data or a user-data directory. The lens fired in 103 sessions.
 
-- **[desktop-statusline](desktop-statusline/)**: a faixa de status do app Desktop.
+**Always on**
 
-Os números contam as sessões em que a versão privada de cada skill rodou, de 24/09 a 11/12/2026.
-As versões deste repositório são cópias genéricas, sem a minha estrutura privada (fila de
-trabalho, execução autônoma). A data da cópia está no README de `lens-review` e `wrap-up`; a
-`second-opinion` foi sincronizada em 11/12/2026. `lens-review` e `second-opinion` usam modelos
-fortes (Opus; Fable na `second-opinion`, com Opus de reserva) em esforço alto, então gastam mais
-que uma resposta comum.
+- **[desktop-statusline](desktop-statusline/)**: the status band for the desktop app.
+
+The numbers count sessions where the private version of each skill ran, from 2026-09-24 to
+2026-12-11. The copies here leave out my private setup (a work queue, unattended runs); all of
+them were synced on 2026-12-11. `lens-review` and `second-opinion` run strong
+models at high effort (Opus; Fable for `second-opinion`, with Opus as fallback), so they cost
+more than an ordinary reply.
 
 ---
 
-Feito por [Tarcísio Abbud](https://github.com/Tarcisio-Abbud). Licença MIT.
+Made by [Tarcísio Abbud](https://github.com/Tarcisio-Abbud). MIT License.

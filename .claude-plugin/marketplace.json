@@ -20,6 +20,12 @@
       "description": "/wrap-up:wrap-up closes a session before /clear or /compact: inventory, lessons routed, docs, tests, one versioning gate with a five-verdict digest per PR, and a fixed report for a cold reader."
     },
     {
+      "name": "kickoff",
+      "displayName": "kickoff — open a session where wrap-up left off",
+      "source": "./kickoff",
+      "description": "/kickoff:kickoff opens a session: gathers the pending items (NEXT.md, open issues and PRs, unmerged branches), verifies each against the repo, triages them, and starts what you pick. The pair of wrap-up."
+    },
+    {
       "name": "second-opinion",
       "displayName": "second-opinion — a fresh verdict from a subagent",
       "source": "./second-opinion",
