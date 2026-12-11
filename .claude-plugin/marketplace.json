@@ -8,6 +8,18 @@
   },
   "plugins": [
     {
+      "name": "lens-review",
+      "displayName": "lens-review — one adversarial subagent attacks a change by running it",
+      "source": "./lens-review",
+      "description": "/lens-review:lens-review: one Opus subagent attacks a committed change from one angle (system, data or regression) by running it, and returns an attack inventory the session grades and fixes. Fires on its own when a diff carries real data or writes to a user-data directory."
+    },
+    {
+      "name": "wrap-up",
+      "displayName": "wrap-up — close a session with nothing left loose",
+      "source": "./wrap-up",
+      "description": "/wrap-up:wrap-up closes a session before /clear or /compact: inventory, lessons routed, docs, tests, one versioning gate with a five-verdict digest per PR, and a fixed report for a cold reader."
+    },
+    {
       "name": "second-opinion",
       "displayName": "second-opinion — a fresh verdict from a subagent",
       "source": "./second-opinion",

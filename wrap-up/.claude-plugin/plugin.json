@@ -1,0 +1,8 @@
+{
+  "name": "wrap-up",
+  "description": "Closes a Claude Code session before /clear or /compact: inventories what changed, routes the lessons, updates the docs, verifies, settles every commit, push and merge in one gate with a five-verdict digest, and reports on a fixed template a cold reader can follow.",
+  "author": {
+    "name": "Tarcisio-Abbud"
+  },
+  "license": "MIT"
+}
