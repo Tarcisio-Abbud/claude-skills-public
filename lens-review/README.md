@@ -10,7 +10,7 @@ from one angle, by running the code rather than reading it:
 | Kind of change | Angle | The attack |
 |---|---|---|
 | arithmetic or a transformation over real data | **data** | feeds it real, duplicated and malformed input and checks what comes out |
-| a rewrite of an existing file | **regression** | a KEEPS / MOVES / DROPS table of every behaviour against the base |
+| a rewrite of an existing file | **regression** | a KEEP / MOVE / DROP table of every behaviour against the base |
 | anything else (a contract, a state machine) | **system** | finds the seam where two parts must agree and neither is wrong alone |
 
 It switches each new guard off on a copy and runs the tests (still green means a finding),

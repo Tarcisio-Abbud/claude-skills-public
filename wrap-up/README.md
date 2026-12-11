@@ -13,7 +13,8 @@ condition for done:
 2. **Lessons and pending items:** each lesson goes where it belongs (the repo's docs or memory).
    A pending item survives the session only with a recorded reason: a **decision** only you can
    make, **effort** that does not fit, or a **dependency** on someone else. "I'll do it later" is
-   not a reason. Surviving items go to `NEXT.md` on the default branch.
+   not a reason. Surviving items go to the issue tracker, or to `NEXT.md` on the default branch
+   when the repo has none.
 3. **Docs:** the README and docs match what the code does now.
 4. **Verify:** runs the tests, or cites the run that already did.
 5. **Versioning gate:** every commit, push and merge is decided now. Each PR gets a digest of

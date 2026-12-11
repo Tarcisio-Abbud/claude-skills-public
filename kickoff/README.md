@@ -6,7 +6,8 @@ means redoing settled work or missing the item that mattered.
 
 **What it does:** `/kickoff:kickoff` opens the session in five steps:
 
-1. **Gather:** `NEXT.md` on the default branch (the file [`wrap-up`](../wrap-up/) writes), any
+1. **Gather:** `NEXT.md` on the default branch (where [`wrap-up`](../wrap-up/) writes when the repo
+   has no issue tracker), any
    `NEXT.md` on an unmerged branch, a handoff file, open issues and PRs, unmerged branches and
    uncommitted work. One list, each item with its source.
 2. **Verify:** each item is checked against the repo as it is now. One that is already resolved
