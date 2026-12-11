@@ -1,0 +1,8 @@
+{
+  "name": "kickoff",
+  "description": "Opens a Claude Code session where /wrap-up:wrap-up closed the last one: gathers the pending items (NEXT.md, open issues and PRs), verifies each against the repo's real state, triages them, and starts the work the user picks.",
+  "author": {
+    "name": "Tarcisio-Abbud"
+  },
+  "license": "MIT"
+}
