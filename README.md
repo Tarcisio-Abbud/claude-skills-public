@@ -1,67 +1,136 @@
-# claude-skills-public
+# Skills For Not Taking The Agent's Word
 
-Skills e plugins do Claude Code, prontos para instalar.
+The Claude Code skills I use every day to hand work to agents and check what comes back.
 
-## Instalar
+An agent produces work faster than anyone can check it. "Done" arrives with green tests and a
+confident summary, and the session that did the work is the one grading it. Then the session
+ends, and whatever was only said in the conversation goes with it.
 
-No Claude Code:
+Each plugin here fixes one failure I kept hitting in Claude Code, and each does one thing. They
+are generic copies of skills I run daily; the usage numbers at the bottom come from my own
+session logs.
 
-```text
-/plugin marketplace add Tarcisio-Abbud/claude-skills-public
-/plugin install second-opinion@claude-skills-public
-/plugin install desktop-statusline@claude-skills-public
+## Quickstart (30 seconds)
+
+### 1. Add the marketplace
+
+```bash
+claude plugin marketplace add Tarcisio-Abbud/claude-skills-public
 ```
 
-Reinicie o Claude Code depois de instalar.
+### 2. Install the ones you want
 
-### No app Desktop
-
-O caminho garantido é o terminal do computador; o Desktop lê as mesmas configurações:
-
-```text
-claude plugin marketplace add Tarcisio-Abbud/claude-skills-public
+```bash
+claude plugin install lens-review@claude-skills-public
+claude plugin install wrap-up@claude-skills-public
+claude plugin install kickoff@claude-skills-public
 claude plugin install second-opinion@claude-skills-public
 claude plugin install desktop-statusline@claude-skills-public
 ```
 
-Depois os plugins aparecem no **+** ao lado da caixa de mensagem, em **Plugins**. Funciona em
-sessões locais; em sessões WSL ou SSH os plugins não carregam.
+### 3. Restart Claude Code
 
-### Atualizar
+<details>
+<summary><strong>In the desktop app, and updating</strong></summary>
 
-```text
+Run the commands above in your computer's terminal; the desktop app reads the same settings. The
+plugins show up under **+** next to the message box, in **Plugins**. This works in local
+sessions; WSL and SSH sessions do not load plugins.
+
+To update:
+
+```bash
 claude plugin marketplace update claude-skills-public
-claude plugin update second-opinion@claude-skills-public
-claude plugin update desktop-statusline@claude-skills-public
+claude plugin update <plugin>@claude-skills-public
 ```
 
-## Plugins
+</details>
 
-### second-opinion
+## Why These Plugins Exist
 
-Uma segunda opinião sobre a questão em que a sessão está mergulhada. Um subagente novo, que não
-viu a conversa, recebe só a pergunta e as evidências (arquivos e trechos citados), forma o
-próprio veredito e depois ataca a posição da sessão.
+Each one came from a failure that kept repeating.
 
-```text
-/second-opinion:second-opinion              # discute até consenso, no máximo 3 respostas
-/second-opinion:second-opinion once         # uma opinião só
-/second-opinion:second-opinion consensus 5  # até consenso, no máximo 5 respostas
-```
+### #1: The Review Read The Code. Nobody Ran It.
 
-Usa o modelo Fable; se a conta não tiver acesso a ele, cai no Opus automaticamente. Roda com
-esforço alto, então gasta mais que uma resposta comum.
+**The Problem.** The tests pass, and a reviewer that only read the diff approves. The defect
+shows up when the code meets input nobody listed: a default branch that takes in anything
+unknown and drops it without a word.
 
-### desktop-statusline
+**The Fix:** [`lens-review`](lens-review/). After the commit, one strong subagent attacks the
+change from one angle (data, regression or system) by running it on a copy of the data. It
+switches each new guard off to see whether any test notices, asks what the code does with input
+nobody listed, and returns the list of attacks with the run behind each one. The session
+reproduces every finding before fixing it. The lens fires on its own when the change carries
+real data or writes to a place where you keep data with no other copy.
 
-Para o app Desktop (aba Code): uma faixa acima da caixa de mensagem com a pasta, quanto do
-contexto já foi usado e os limites de 5 horas e semanal, em verde, amarelo ou vermelho. No
-terminal não muda nada.
+I measured it on a 1,534-line change to a tool that rewrites a work queue. One Opus lens found
+the 3 blockers that five Sonnet reviewers had found over three rounds, plus 3 more that would
+have destroyed data and that they missed. It cost 1.4 to 2.4 times less.
 
-Requer Claude Code 2.1.286 ou mais novo (testado na 2.1.288). É um *mod*: código que roda dentro
-do Claude Code com as suas permissões, então leia `desktop-statusline/hooks/register.tsx` antes de
-instalar se quiser conferir.
+### #2: The Session Ends And What It Knew Is Gone
 
-## Licença
+**The Problem.** Two hours in, there is an unpushed commit, a question left for "later" and a
+lesson that exists only in the conversation. Then comes `/clear`, and the next session starts
+from zero.
 
-MIT
+**The Fix:** [`wrap-up`](wrap-up/). It closes the session in six steps, each with a check for
+done. A pending item crosses into the next session only with a written reason: a decision only
+you can make, work that does not fit, or something a third party holds. Every merge goes through
+five verdicts (tests, review, criterion, rollback, issue closure), and the final report is
+written for someone who was not there.
+
+[`kickoff`](kickoff/) is its pair. The next session starts by reading what `wrap-up` left
+(`NEXT.md`, open issues and PRs, unmerged branches), checks each item against the repo as it is
+now, and asks you one question about what to start. `wrap-up` works alone too; `kickoff` is for
+when you want the next session to pick up where the last one stopped.
+
+### #3: The Session Agrees With Itself
+
+**The Problem.** After hours on one decision, the session (and you) see only the arguments you
+already had. Asking the same session to review it brings back the same conclusion.
+
+**The Fix:** [`second-opinion`](second-opinion/). A fresh subagent that never saw the
+conversation gets only the question and the evidence, forms its own verdict, and then attacks
+the session's position. The two argue until they agree or the turn budget runs out.
+
+### #4: The Desktop App Doesn't Show The Context Running Out
+
+**The Problem.** The desktop app runs no status line, so the context window and the 5-hour and
+weekly limits that a terminal session shows at a glance are missing there.
+
+**The Fix:** [`desktop-statusline`](desktop-statusline/). A band above the message box shows
+the folder, the context used and the 5-hour and weekly limits, in green, yellow or red. It is a
+*mod*: code that runs inside Claude Code with your permissions, so read
+`desktop-statusline/hooks/register.tsx` before installing if you want to check it. Requires
+Claude Code 2.1.286 or newer.
+
+## Reference
+
+**You invoke**
+
+- **[wrap-up](wrap-up/)**: `/wrap-up:wrap-up`, before `/clear` or `/compact`. Ran in 161
+  sessions.
+- **[kickoff](kickoff/)**: `/kickoff:kickoff`, at the start of a session with no clear task.
+  Ran in 16 sessions.
+- **[second-opinion](second-opinion/)**: `/second-opinion:second-opinion` argues to consensus
+  (3 replies at most); `once` gives a single opinion; `consensus 5` allows up to 5. Ran in 107
+  sessions.
+
+**The agent invokes when the task fits (or you do)**
+
+- **[lens-review](lens-review/)**: `/lens-review:lens-review`, after committing a change that
+  touches real data or a user-data directory. The lens fired in 103 sessions.
+
+**Always on**
+
+- **[desktop-statusline](desktop-statusline/)**: the status band for the desktop app.
+
+The numbers count sessions where the private version of each skill ran, from 2026-09-24 to
+2026-12-11. The copies here leave out my private setup (a work queue, unattended runs); all of
+them were synced on 2026-12-11. `lens-review` and `second-opinion` run strong
+models at high effort (Opus; Fable for `second-opinion`, with Opus as fallback), so they cost
+more than an ordinary reply.
+
+---
+
+Made by [Tarcísio Abbud](https://github.com/Tarcisio-Abbud). MIT License.

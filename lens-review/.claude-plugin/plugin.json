@@ -1,0 +1,8 @@
+{
+  "name": "lens-review",
+  "description": "One adversarial subagent (Opus, high effort) attacks a committed change from one angle — system, data or regression — by running it, not reading it, and returns an attack inventory the session grades and fixes. Fires on its own when a diff carries real data or writes to a user-data directory.",
+  "author": {
+    "name": "Tarcisio-Abbud"
+  },
+  "license": "MIT"
+}
