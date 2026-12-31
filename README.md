@@ -24,6 +24,7 @@ claude plugin marketplace add Tarcisio-Abbud/claude-skills-public
 claude plugin install lens-review@claude-skills-public
 claude plugin install wrap-up@claude-skills-public
 claude plugin install kickoff@claude-skills-public
+claude plugin install cold@claude-skills-public
 claude plugin install second-opinion@claude-skills-public
 claude plugin install desktop-statusline@claude-skills-public
 ```
@@ -84,7 +85,18 @@ written for someone who was not there.
 now, and asks you one question about what to start. `wrap-up` works alone too; `kickoff` is for
 when you want the next session to pick up where the last one stopped.
 
-### #3: The Session Agrees With Itself
+### #3: You Come Back And The Conversation Is A Wall
+
+**The Problem.** You left a long session yesterday. The questions it needs you to answer are
+buried in the scroll, and some of what it says is no longer true: a PR was merged, a CI run
+failed.
+
+**The Fix:** [`cold`](cold/). It checks the current state of everything the session left open,
+then briefs you as a colleague would at a handover: what was done, what moved since your last
+message, where it stopped, and each decision waiting on you, with its context, options and a
+recommendation.
+
+### #4: The Session Agrees With Itself
 
 **The Problem.** After hours on one decision, the session (and you) see only the arguments you
 already had. Asking the same session to review it brings back the same conclusion.
@@ -93,7 +105,7 @@ already had. Asking the same session to review it brings back the same conclusio
 conversation gets only the question and the evidence, forms its own verdict, and then attacks
 the session's position. The two argue until they agree or the turn budget runs out.
 
-### #4: The Desktop App Doesn't Show The Context Running Out
+### #5: The Desktop App Doesn't Show The Context Running Out
 
 **The Problem.** The desktop app runs no status line, so the context window and the 5-hour and
 weekly limits that a terminal session shows at a glance are missing there.
@@ -112,6 +124,7 @@ Claude Code 2.1.286 or newer.
   sessions.
 - **[kickoff](kickoff/)**: `/kickoff:kickoff`, at the start of a session with no clear task.
   Ran in 16 sessions.
+- **[cold](cold/)**: `/cold:cold`, when you return to a session after hours or days away.
 - **[second-opinion](second-opinion/)**: `/second-opinion:second-opinion` argues to consensus
   (3 replies at most); `once` gives a single opinion; `consensus 5` allows up to 5. Ran in 107
   sessions.
@@ -126,10 +139,10 @@ Claude Code 2.1.286 or newer.
 - **[desktop-statusline](desktop-statusline/)**: the status band for the desktop app.
 
 The numbers count sessions where the private version of each skill ran, from 2026-09-24 to
-2026-12-11. The copies here leave out my private setup (a work queue, unattended runs); all of
-them were synced on 2026-12-11. `lens-review` and `second-opinion` run strong
-models at high effort (Opus; Fable for `second-opinion`, with Opus as fallback), so they cost
-more than an ordinary reply.
+2026-12-11; `cold` is newer and has no count. The copies here leave out my private setup (a work
+queue, unattended runs); `cold` was synced on 2026-12-31, the others on 2026-12-11.
+`lens-review` and `second-opinion` run strong models at high effort (Opus; Fable for
+`second-opinion`, with Opus as fallback), so they cost more than an ordinary reply.
 
 ---
 

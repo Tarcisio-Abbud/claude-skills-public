@@ -1,0 +1,8 @@
+{
+  "name": "cold",
+  "description": "Briefs a user returning to a long Claude Code session after hours or days away: re-measures every open object, then says what was done, what moved since, where it stopped, and each decision waiting on them, with a recommendation.",
+  "author": {
+    "name": "Tarcisio-Abbud"
+  },
+  "license": "MIT"
+}
