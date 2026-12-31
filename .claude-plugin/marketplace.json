@@ -26,6 +26,12 @@
       "description": "/kickoff:kickoff opens a session: gathers the pending items (NEXT.md, open issues and PRs, unmerged branches), verifies each against the repo, triages them, and starts what you pick. The pair of wrap-up."
     },
     {
+      "name": "cold",
+      "displayName": "cold — a briefing when you return to a long session",
+      "source": "./cold",
+      "description": "/cold:cold briefs you when you return to a long session after hours or days: re-measures every open PR, branch and job, then says what was done, what moved since, where it stopped, and each decision waiting on you, with a recommendation."
+    },
+    {
       "name": "second-opinion",
       "displayName": "second-opinion — a fresh verdict from a subagent",
       "source": "./second-opinion",
